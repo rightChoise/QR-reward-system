@@ -1,0 +1,1 @@
+{"name":"playperks","version":"1.0.0","private":true,"scripts":{"start":"node server.js","check":"node --check server.js && node --check public/app.js"},"dependencies":{"express":"^4.21.2","mysql2":"^3.11.5","qrcode":"^1.5.4","dotenv":"^16.4.7"}}
