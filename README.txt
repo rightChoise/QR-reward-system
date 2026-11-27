@@ -1,4 +1,10 @@
-PLAYPERKS 3.0 — PHP / MySQL / XAMPP
+V3.2 upgrade from v3.1: back up database and project, import migration_v32.sql, replace files, preserve config.php. Fresh installs use schema.sql. Fixed loyalty rates are defined in loyalty.php.
+UPGRADE FROM V3.0 TO V3.1
+Back up the database and project. Import migration_v31.sql in phpMyAdmin, then replace the project files. Preserve config.php settings. Fresh installations use schema.sql. From v2 import migration_v3.sql then migration_v31.sql.
+WITHDRAWAL: Two successful QR claims unlock withdrawal of the full demo wallet balance. Each withdrawal deducts all points and balance, records a negative ledger entry, and keeps withdrawal permanently unlocked. Loyalty lifetime count is unchanged. No real money moves. Admin Customers and Analytics show withdrawn totals.
+TEST: claim one QR (locked), claim a second (unlocked), withdraw (zero balance, history entry), try again (no balance), claim one more (unlocked). Check admin totals and refresh persistence.
+
+PLAYPERKS 3.1 — PHP / MySQL / XAMPP
 ===================================
 No Node.js, npm, Composer, CDN or internet required at runtime.
 
@@ -25,8 +31,8 @@ DEMO WALKTHROUGH
 DESIGN / LIMITATIONS
 - Wallet is an append-only demo reward ledger, not a real financial wallet. No cashout, bank transfer, OTP, PIN reset or SMS. Mobile ownership is not verified; use dummy numbers only. PIN is hashed, not plaintext. HTTPS, OTP, throttling and recovery required for production.
 - Existing v2 redemptions remain visible, and previously used QRs stay locked. Historical claims are NOT retroactively credited into new wallets or counted in tiers/milestones; they were recorded as simulated payouts. New claims only build wallet balances. No automatic customer PIN creation for old records until new claim.
-- Tiers based on new wallet purchase entries: Bronze 0-4, Silver 5-14, Gold 15-29, Diamond 30+. Cosmetic, no automatic tier multiplier. Campaign milestones repeat for each N claims within same campaign only; standalone QR gets base reward only.
-- Campaign budget uses a conservative reserve: quantity times (base reward + full milestone bonus), so actual credits never exceed reserved budget. Expired or disabled codes do not release reserve. Standalone batches do not use campaign cap. Product, lot, campaign records currently create/list only; no edits/deletion. This preserves reward terms after issuing codes.
+- Tiers based on new wallet purchase entries: Bronze 0-4, Silver 5-14, Gold 15-29, Diamond 30+. Silver/Gold/Diamond unlock on claims 5/15/30 with one-time Rs 20/50/100 bonuses; subsequent claims earn 10/25/50 percent extra on base amount. No retroactive bonuses for existing accounts. Campaign milestones repeat for each N claims within same campaign only; standalone QR also earns applicable loyalty bonuses.
+- Campaign budget uses a conservative reserve: quantity times (base reward + full milestone bonus), so base and campaign milestone credits never exceed reserved budget; tier and level-up credits are separate factory expenses. Expired or disabled codes do not release reserve. Standalone batches do not use campaign cap. Product, lot, campaign records currently create/list only; no edits/deletion. This preserves reward terms after issuing codes.
 - No actual manufacturing sales data: QR claim rate measures redemptions, not sales conversion. Historical QR analytics include v2, wallet/customer analytics include v3 only. Manual dashboard refresh required.
 - Default settings and local HTTP are for college demo only. Protect factory network, change default admin password and back up DB before migration. Never put real customer data into public demo.
 

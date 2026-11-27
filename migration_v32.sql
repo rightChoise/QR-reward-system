@@ -1,0 +1,2 @@
+USE qr_reward_system;
+ALTER TABLE wallet_entries MODIFY redemption_id INT NULL, MODIFY kind ENUM('QR','MILESTONE','WITHDRAWAL','TIER_BONUS','LEVEL_BONUS') NOT NULL;
