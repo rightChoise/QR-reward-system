@@ -39,3 +39,5 @@ DESIGN / LIMITATIONS
 TEST CHECKLIST (on XAMPP)
 Fresh schema and v2 migration; create product/lot/campaign; budget and lot rejection; print and scan; valid claim; repeat QR blocked; wrong PIN; simultaneous same QR claim; 5 claims milestone; wallet sign-in; expiration; disabled QR; admin stats after refresh; persistence after Apache/MySQL restart.
 Development checks: PHP lint and JS syntax only; live PDO MySQL, Apache/Windows LAN and mobile QR tests not available in build environment.
+
+FINAL UI UPDATE (v3.3): Existing v3.2 installations only need to replace app.js, style.css and index.php. Keep config.php and the existing database. Do not import any SQL or migrations for this UI update. Withdrawal unlock remains permanent after two claims; the wallet now displays locked, ready, or empty states.
