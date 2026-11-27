@@ -1,8 +1,35 @@
-PlayPerks PHP edition (PHP 8+, MySQL/MariaDB, PDO MySQL). No Node, npm, Composer or internet required.
-1. Move old playperks folder OUTSIDE htdocs; do not delete your database.
-2. Extract this playperks folder into C:\xampp\htdocs (or your Apache document root).
-3. Start Apache and MySQL. Open phpMyAdmin, import schema.sql (creates/selects qr_reward_system; existing records preserved).
-4. Default config.php works with XAMPP root and empty password. Set actual credentials if different. Change admin_password for use beyond demo.
-5. Open http://localhost/playperks/ ; password ChangeMe123! by default.
-6. Generate QR labels. Windows ipconfig detects Wi-Fi IPv4; check network URL in dashboard. If incorrect set lan_ip in config.php. Allow Apache on trusted private network in Windows firewall. Phone must share Wi-Fi; guest isolation may block it. IP changes require reprinting. Old Node QR links must be reprinted from existing batches.
-7. Use dummy mobile numbers. Payment simulation only; no OTP or actual payouts. Local HTTP demo only; not production hardened. Refresh admin to see claims.
+PLAYPERKS 3.0 — PHP / MySQL / XAMPP
+===================================
+No Node.js, npm, Composer, CDN or internet required at runtime.
+
+UPGRADE FROM V2
+1. In phpMyAdmin export qr_reward_system as SQL (backup). Back up old project directory outside htdocs.
+2. Replace old playperks folder with this playperks folder under C:\xampp\htdocs.
+3. Start Apache and MySQL in XAMPP. Open http://localhost/phpmyadmin/.
+4. Import migration_v3.sql (assumes existing qr_reward_system with v2 tables). It is additive and repeatable. Do not drop old tables. If you use a custom database name edit the USE line.
+5. Copy your old DB settings into config.php, keep new files. Set a strong admin password. Default DB user root, blank password, port 3306 is for local XAMPP only.
+6. Open http://localhost/playperks/ and sign in. Default password ChangeMe123! unless changed.
+
+FRESH INSTALL
+Same steps but import schema.sql instead of migration_v3.sql. It creates both the original and new tables. PHP requires PDO MySQL, sessions, password_hash and random_bytes (standard XAMPP). In phpMyAdmin verify 10 tables: settings, batches, codes, redemptions, products, manufacturing, campaigns, batch_links, customers, wallet_entries.
+
+DEMO WALKTHROUGH
+1. Products: add SKU TOY-001 and a product.
+2. Manufacturing: register lot LOT-001, quantity 100.
+3. Campaigns: create active campaign, budget Rs 3000, 100 points, milestone every 5 claims, bonus Rs 20. Default conversion 10 points = Rs 1. Campaign date bounds use UTC.
+4. Generate QR: choose both lot and campaign, quantity 5, validity 365 days. Campaign fixes points/rate; expiry is capped by campaign end. Or select neither for legacy standalone QR.
+5. Print / QR: print A4, save PDF, download PNG or export URLs. QR library runs offline. Scan from a phone on same Wi-Fi. In Settings check detected IPv4; use config.php lan_ip override if wrong adapter. Apache must be reachable on private network; avoid guest Wi-Fi isolation. IP changes require reprinting existing QR URLs; tokens remain unchanged. Do not expose to internet.
+6. Claim with dummy Indian mobile and choose a 6-digit PIN on first successful claim. Same number and PIN for subsequent claims. Scratch the card (or use reveal button); it is cosmetic and does not change the guaranteed reward. Open wallet from receipt or http://localhost/playperks/?wallet=1. Claim 5 distinct codes in same campaign to earn bonus. Expected wallet Rs 70, 700 points at default rate, Silver tier. Scan same QR again: rejected. Incorrect PIN: rejected, QR remains usable.
+7. Admin Customers and Analytics show live database records after Refresh. Campaign budget shows reserved and credited amounts. QR Management supports disabling unused codes. Existing CSV and label exports retained.
+
+DESIGN / LIMITATIONS
+- Wallet is an append-only demo reward ledger, not a real financial wallet. No cashout, bank transfer, OTP, PIN reset or SMS. Mobile ownership is not verified; use dummy numbers only. PIN is hashed, not plaintext. HTTPS, OTP, throttling and recovery required for production.
+- Existing v2 redemptions remain visible, and previously used QRs stay locked. Historical claims are NOT retroactively credited into new wallets or counted in tiers/milestones; they were recorded as simulated payouts. New claims only build wallet balances. No automatic customer PIN creation for old records until new claim.
+- Tiers based on new wallet purchase entries: Bronze 0-4, Silver 5-14, Gold 15-29, Diamond 30+. Cosmetic, no automatic tier multiplier. Campaign milestones repeat for each N claims within same campaign only; standalone QR gets base reward only.
+- Campaign budget uses a conservative reserve: quantity times (base reward + full milestone bonus), so actual credits never exceed reserved budget. Expired or disabled codes do not release reserve. Standalone batches do not use campaign cap. Product, lot, campaign records currently create/list only; no edits/deletion. This preserves reward terms after issuing codes.
+- No actual manufacturing sales data: QR claim rate measures redemptions, not sales conversion. Historical QR analytics include v2, wallet/customer analytics include v3 only. Manual dashboard refresh required.
+- Default settings and local HTTP are for college demo only. Protect factory network, change default admin password and back up DB before migration. Never put real customer data into public demo.
+
+TEST CHECKLIST (on XAMPP)
+Fresh schema and v2 migration; create product/lot/campaign; budget and lot rejection; print and scan; valid claim; repeat QR blocked; wrong PIN; simultaneous same QR claim; 5 claims milestone; wallet sign-in; expiration; disabled QR; admin stats after refresh; persistence after Apache/MySQL restart.
+Development checks: PHP lint and JS syntax only; live PDO MySQL, Apache/Windows LAN and mobile QR tests not available in build environment.
