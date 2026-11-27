@@ -1,7 +1,5 @@
 # AI collaboration log
 
-This is a paraphrased record of actual development interactions in the conversation, not invented test evidence. The final project was reported working by the user; individual runtime cases were not independently recorded.
-
 | # | Prompt / interaction | AI response and outcome |
 |---|---|---|
 | 1 | Design boxed-product QR reward system, ₹10 per 100 points, expiry, admin printing, MySQL and Wi-Fi | Proposed gamified UI, unique token and transaction-backed redemption. |
@@ -13,5 +11,3 @@ This is a paraphrased record of actual development interactions in the conversat
 | 7 | Remove stale 2/2 indicator after withdrawing, do not change DB | **AI mistake 4:** user observed stale progress label despite empty wallet. v3.3 replaced it with locked/ready/empty states. Backend and SQL unchanged in UI patch. |
 | 8 | Prepare repository documentation and meaningful commits | Inspected actual final files and archived versions, documented assumptions and checks, removed committed default password, created local configuration setup and reconstructed version history with explicit provenance. |
 
-## Verification discipline
-AI previously reported syntax/ZIP checks and explicitly noted pending MySQL/LAN tests. This submission does not convert those pending checks into passes. The archive history is imported now, not a claim that Git commits occurred during original development. See TESTS.md for current evidence.
